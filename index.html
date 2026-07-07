@@ -1,0 +1,86 @@
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamin¹⁴</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a0000);
+            font-family: 'Tahoma', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .neon-red { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000; }
+        .neon-blue { text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #ff0000;
+            white-space: nowrap;
+            animation: typing 3.5s steps(30, end) forwards, blink-caret .75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ff0000; } }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="text-center py-12">
+        <img src="https://i.imgur.com/YOUR-LOGO-LINK.png" alt="Yamin14" class="w-48 mx-auto rounded-2xl border-4 border-red-600 shadow-2xl">
+        <h1 class="text-7xl font-bold mt-6 neon-red">Yamin¹⁴</h1>
+        <p id="tagline" class="text-2xl mt-4 typing text-red-400">برنامه‌نویس • بات‌ساز • خالق</p>
+        <div class="mt-6 text-xl" id="live-clock"></div>
+    </header>
+
+    <div class="flex justify-center gap-6 flex-wrap px-4">
+        <a href="https://t.me/cd_yamin14" target="_blank" 
+           class="bg-red-600 hover:bg-red-700 px-10 py-5 rounded-2xl text-2xl font-bold flex items-center gap-3 transition">
+            <i class="fab fa-telegram"></i> جوین چنل
+        </a>
+        <a href="https://t.me/PV_yamin" target="_blank"
+           class="bg-blue-600 hover:bg-blue-700 px-10 py-5 rounded-2xl text-2xl font-bold flex items-center gap-3 transition">
+            <i class="fas fa-paper-plane"></i> تماس با من
+        </a>
+    </div>
+
+    <div class="text-center mt-10">
+        <button onclick="toggleMusic()" id="musicBtn" class="bg-zinc-800 hover:bg-zinc-700 px-8 py-4 rounded-2xl text-xl">
+            🎵 پخش موزیک
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://your-music-link.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function updateClock() {
+            const clock = document.getElementById('live-clock');
+            setInterval(() => {
+                const now = new Date();
+                clock.textContent = now.toLocaleString('fa-IR', { 
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+            }, 1000);
+        }
+
+        let music = document.getElementById('bgMusic');
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById('musicBtn').innerHTML = '⏸️ توقف موزیک';
+            } else {
+                music.pause();
+                document.getElementById('musicBtn').innerHTML = '🎵 پخش موزیک';
+            }
+        }
+
+        updateClock();
+    </script>
+</body>
+</html>
+EOF
